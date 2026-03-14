@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>painel adm</title>
+
+<style>
+
+body{
+background:#0a0a0a;
+color:#00ff9c;
+font-family: "Courier New", monospace;
+margin:0;
+padding:0;
+}
+
+header{
+text-align:center;
+padding:20px;
+font-size:28px;
+border-bottom:1px solid #00ff9c;
+letter-spacing:3px;
+}
+
+.container{
+padding:30px;
+display:grid;
+grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+gap:20px;
+}
+
+.user-box{
+background:#111;
+border:1px solid #00ff9c;
+padding:20px;
+border-radius:8px;
+box-shadow:0 0 10px #00ff9c33;
+transition:0.3s;
+}
+
+.user-box:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #00ff9c;
+}
+
+.nick{
+font-size:20px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+.nome{
+opacity:0.8;
+}
+
+footer{
+margin-top:30px;
+text-align:center;
+padding:10px;
+border-top:1px solid #00ff9c;
+font-size:12px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+PAINEL ADM
+</header>
+
+<div class="container" id="lista"></div>
+
+<footer>
+Sistema conectado...
+</footer>
+
+<script>
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+let html = ""
+
+usuarios.forEach(u => {
+
+html += `
+<div class="user-box">
+<div class="nick">👤 ${u.nick}</div>
+<div class="nome">Nome: ${u.nome}</div>
+</div>
+`
+
+})
+
+document.getElementById("lista").innerHTML = html
+
+</script>
+
+</body>
+</html>

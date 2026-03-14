@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Entrar</title>
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#111;
+font-family:Arial, Helvetica, sans-serif;
+color:white;
+}
+
+.container{
+background:#1c1c1c;
+padding:40px;
+border-radius:12px;
+width:300px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+h2{
+margin-bottom:25px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+background:#2a2a2a;
+color:white;
+font-size:14px;
+}
+
+input::placeholder{
+color:#888;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+background:white;
+color:#111;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#ccc;
+}
+
+</style>
+</head>
+
+<body>
+  <div class="container">
+
+
+
+<h2>Entrar</h2>
+
+<input type="text" id="nick" placeholder="nome usuario"><br><br>
+<input type="text" id="nome" placeholder="senha"><br><br>
+
+<button onclick="entrar()">Entrar</button>
+
+<script>
+
+function entrar(){
+
+let nick = document.getElementById("nick").value
+let nome = document.getElementById("nome").value
+
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || []
+
+usuarios.push({
+nick: nick,
+nome: nome
+})
+
+localStorage.setItem("usuarios", JSON.stringify(usuarios))
+
+alert("seguidores adicionado!")
+
+}
+
+</script>
+
+</body>
+</html>
